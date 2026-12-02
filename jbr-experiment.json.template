@@ -24,7 +24,7 @@
     "cpu_percentage": 100
   },
   "queryRunnerReplication": 6,
-  "queryRunnerWarmupRounds": 0,
+  "queryRunnerWarmupRounds": 1,
   "queryRunnerRequestDelay": 0,
   "queryRunnerEndpointAvailabilityCheckTimeout": 1000,
   "queryRunnerUrlParams": {},
@@ -33,7 +33,7 @@
   "hookSparqlEndpoint": {
     "@id": "urn:jbr:experiment-jbr-derived-resources-combinations:hookSparqlEndpoint",
     "@type": "HookSparqlEndpointComunica",
-    "dockerfileClient": "input/dockerfiles/Dockerfile-client",
+    "dockerfileClient": "input/dockerfiles/Dockerfile-client-%FACTOR-config%",
     "resourceConstraints": {
       "@type": "StaticDockerResourceConstraints",
       "cpu_percentage": 100
