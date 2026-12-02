@@ -33,7 +33,7 @@
   "hookSparqlEndpoint": {
     "@id": "urn:jbr:experiment-jbr-derived-resources-combinations:hookSparqlEndpoint",
     "@type": "HookSparqlEndpointComunica",
-    "dockerfileClient": "input/dockerfiles/Dockerfile-client-%FACTOR-config%",
+    "dockerfileClient": "input/dockerfiles/Dockerfile-client",
     "resourceConstraints": {
       "@type": "StaticDockerResourceConstraints",
       "cpu_percentage": 100

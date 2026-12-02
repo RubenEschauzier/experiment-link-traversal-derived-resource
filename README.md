@@ -56,6 +56,26 @@ $ jbr run
 
 ## Changes
 
+**2026-12-02: four configurations, and derived full with extended blocks and bound composites.**
+* `config` is `adaptive-derived-resources`, `default`, `adaptive` and `adaptive-derived-resources-pattern-only` (was
+  nine). Dropped: `-no-chain`, `-no-priority`, `-individual-requests` and `-composite-only`. *Why:* in the run of 2026-11-25, paired over 60 to 62 instances (geometric mean of the
+  per-instance speedups, 95% bootstrap interval), derived full was 1.02x [1.01-1.03] faster than no-chain to the
+  whole answer, 1.00x [0.97-1.01] than no-priority and 1.09x [1.06-1.12] than individual-requests: effects too small
+  to report, for about 7.5 hours of running each. Composite-only (derived full 1.29x [1.19-1.43] faster) only shows
+  that composites cannot replace the pattern-level resources; the steps traversal only, pattern-only, derived full
+  already show what each adds, and FedShop has the same three.
+* `adaptive-derived-resources` (derived full) now has extended blocks and bound composites, as FedShop's final
+  configuration: its engine config imports `derived-resource-partition/actors/actor-star-first-extend-blocks.json` and
+  `derived-resource-execute/actors-bound-composites.json` instead of `actor-star-first.json` and `actors.json`. It
+  replaces both the old derived full and `adaptive-derived-resources-extended-bound`, which set them with
+  `DERIVED_EXTEND_BLOCKS` and `DERIVED_BOUND_COMPOSITES` in a Dockerfile of its own. *Why:* one main method on both
+  benchmarks; the engine reads these as config options now and refuses the variables. In the run of 2026-11-25 the
+  two differed by 1.02x [1.00-1.04] to the whole answer. Results under the name `adaptive-derived-resources` from
+  before this date are without them.
+* One Dockerfile again, `input/dockerfiles/Dockerfile-client` (was one per configuration, all the same except
+  extended-bound's): the configurations differ in their engine config only.
+  This needs the engine image of 2026-12-01 or later.
+
 **2026-11-30: rerun on the engine of 2026-11-30.**
 * Engine image `rubeneschauzier/comunica-query-sparql-link-traversal-solid-derived-resources:dev` of 2026-11-30
   12:08 (digest `85e8d3040ea3`; its 1042 compiled files checked identical to the engine forks at 345306a and
